@@ -18,10 +18,7 @@ const Header = () => {
   const user = useSelector(store => store.user.name);
   const { theme, toggleTheme } = useTheme();
 
-  const handleThemeToggle = () => {
-    console.log('Theme toggle clicked, current theme:', theme);
-    toggleTheme();
-  };
+
 
   // Load profile image from localStorage
   useEffect(() => {
@@ -82,7 +79,7 @@ const Header = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className="fixed top-0 left-0 w-full flex items-center justify-between px-2 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4 z-50 bg-black/95 border-b border-red-800/30 backdrop-blur-md">
+    <header className="fixed top-0 left-0 w-full flex items-center justify-between px-2 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4 z-50 theme-overlay border-b border-red-800/30 backdrop-blur-md transition-all duration-300">
 
       {/* Logo - Responsive sizing */}
       <div
@@ -223,8 +220,8 @@ const Header = () => {
       {/* Theme Toggle & Profile Section */}
       <div className="flex items-center space-x-2 sm:space-x-4 z-10">
         <button
-          onClick={handleThemeToggle}
-          className="p-2 rounded-lg bg-black/50 hover:bg-red-600/20 transition-all duration-300 border border-red-800/30 hover:border-red-500/50"
+          onClick={toggleTheme}
+          className="p-2 rounded-lg theme-bg-card hover:bg-red-600/20 transition-all duration-300 border border-red-800/30 hover:border-red-500/50"
           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
         >
           {theme === 'dark' ? (
@@ -285,7 +282,7 @@ const Header = () => {
 
             {/* Responsive Dropdown Menu - Fixed Background */}
             {dropdownOpen && (
-              <div className="absolute right-0 mt-3 w-56 sm:w-64 bg-black/95 backdrop-blur-xl rounded-xl shadow-2xl border border-red-800/50 animate-fade-in z-50 overflow-hidden">
+              <div className="absolute right-0 mt-3 w-56 sm:w-64 theme-overlay backdrop-blur-xl rounded-xl shadow-2xl border border-red-800/50 animate-fade-in z-50 overflow-hidden transition-all duration-300">
                 {/* Glowing Header */}
                 <div className="relative px-6 py-4 border-b border-red-800/40 bg-gradient-to-r from-red-900/30 to-black/50">
                   <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 to-transparent"></div>

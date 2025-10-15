@@ -230,7 +230,9 @@ const Browse = () => {
   }
 
   return (
-    <div className="relative min-h-screen text-nexus-text overflow-hidden bg-nexus-gradient">
+    <div className="relative min-h-screen theme-text overflow-hidden transition-all duration-300" style={{
+      background: 'var(--bg-primary)'
+    }}>
       {/* ... (background and overlay divs remain unchanged) ... */}
       <div className="fixed inset-0 z-10 opacity-20">
         <div

@@ -7,15 +7,21 @@
 [data-theme="dark"] {
   --bg-primary: #090a0a;
   --bg-secondary: #141414;
+  --bg-card: rgba(0, 0, 0, 0.8);
   --text-primary: #e5e5e5;
   --text-secondary: #a1a1aa;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --overlay-bg: rgba(0, 0, 0, 0.95);
 }
 
 [data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #1a1a1a;
-  --text-secondary: #6b7280;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --overlay-bg: rgba(255, 255, 255, 0.95);
 }
 
 /* Global Settings */
@@ -29,11 +35,42 @@ body {
   color: var(--text-primary) !important;
   overflow-x: hidden;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {
   background: var(--bg-primary) !important;
   min-height: 100vh;
+  transition: background-color 0.3s ease;
+}
+
+/* Theme-aware component styles */
+.theme-bg {
+  background: var(--bg-primary);
+}
+
+.theme-bg-secondary {
+  background: var(--bg-secondary);
+}
+
+.theme-bg-card {
+  background: var(--bg-card);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.theme-overlay {
+  background: var(--overlay-bg);
 }
 
 /* Override all font families to use JetBrains Mono */

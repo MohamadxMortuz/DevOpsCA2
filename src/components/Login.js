@@ -154,7 +154,9 @@ const Login = () => {
   };
 
   return (
-    <div className="relative h-screen w-full bg-gradient-to-br from-black via-gray-900 to-black font-['JetBrains_Mono',monospace] overflow-hidden">
+    <div className="relative h-screen w-full theme-bg font-['JetBrains_Mono',monospace] overflow-hidden" style={{
+      background: 'var(--bg-primary)'
+    }}>
       {/* Enhanced Background with Parallax Effect */}
       <div className="absolute inset-0 w-full h-full">
         <div

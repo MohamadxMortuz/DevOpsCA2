@@ -12,25 +12,26 @@ export const useTheme = () => {
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState('dark');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem('nexus-theme');
-    if (saved) {
+    if (saved && (saved === 'dark' || saved === 'light')) {
       setTheme(saved);
     }
+    setMounted(true);
   }, []);
 
   useEffect(() => {
-    console.log('Theme changed to:', theme);
-    localStorage.setItem('nexus-theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
-    document.body.setAttribute('data-theme', theme);
-  }, [theme]);
+    if (mounted) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('nexus-theme', theme);
+    }
+  }, [theme, mounted]);
 
   const toggleTheme = () => {
-    console.log('toggleTheme called, current theme:', theme);
     const newTheme = theme === 'dark' ? 'light' : 'dark';
-    console.log('Setting new theme:', newTheme);
     setTheme(newTheme);
   };
 
