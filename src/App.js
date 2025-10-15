@@ -6,7 +6,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 function App() {
   return (
     <ThemeProvider>
-      <div className="bg-black">
+      <div className="theme-bg theme-text">
         <Provider store={appStore}> 
           <Body/>
         </Provider>

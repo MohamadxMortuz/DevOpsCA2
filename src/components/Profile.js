@@ -68,37 +68,8 @@ const Profile = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Animated Background */}
-      <div className="fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-red-900/20 via-black to-purple-900/20"></div>
-        <div className="absolute inset-0 opacity-20 animate-pulse">
-          <div className="w-full h-full" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff0000' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundRepeat: 'repeat'
-          }}>
-          </div>
-        </div>
-        
-        {/* Floating Particles */}
-        <div className="absolute inset-0 overflow-hidden">
-          {[...Array(20)].map((_, i) => {
-            const delay = Math.random() * 3;
-            return (
-              <div
-                key={i}
-                className="absolute w-1 h-1 bg-red-500/30 rounded-full"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animation: `pulse 2s ease-in-out infinite`,
-                  animationDelay: `${delay}s`
-                }}
-              />
-            );
-          })}
-        </div>
-      </div>
+    <div className="min-h-screen theme-bg theme-text">
+
 
       {/* Main Content */}
       <div className="relative z-10 pt-20 sm:pt-24 px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
@@ -119,7 +90,7 @@ const Profile = () => {
           
           {/* Left Side - User Profile (3 columns) */}
           <div className="lg:col-span-3">
-            <div className="bg-gradient-to-br from-red-900/30 to-black/60 backdrop-blur-xl border border-red-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-red-500/10">
+            <div className="theme-bg-card backdrop-blur-xl border border-red-500/30 rounded-2xl p-4 sm:p-6 theme-shadow-lg">
               {/* Profile Header */}
               <div className="text-center mb-4 sm:mb-6">
                 <div className="relative inline-block mb-3 sm:mb-4">
@@ -151,21 +122,21 @@ const Profile = () => {
                 <h3 className="font-['Arvo',serif] text-red-400 text-lg sm:text-xl font-bold mb-1">
                   {user?.displayName || user?.name || 'User'}
                 </h3>
-                <p className="font-['Arvo',serif] text-gray-400 text-xs sm:text-sm mb-3 sm:mb-4 truncate">
+                <p className="font-['Arvo',serif] theme-text-muted text-xs sm:text-sm mb-3 sm:mb-4 truncate">
                   {user?.email || 'No email available'}
                 </p>
                 
                 {/* User Status */}
-                <div className="bg-black/40 rounded-lg p-2 sm:p-3 mb-3 sm:mb-4 border border-red-800/30">
+                <div className="theme-bg-tertiary rounded-lg p-2 sm:p-3 mb-3 sm:mb-4 theme-border">
                   <div className="flex items-center justify-between text-xs font-['Arvo',serif]">
-                    <span className="text-gray-400">STATUS:</span>
+                    <span className="theme-text-muted">STATUS:</span>
                     <span className="text-green-400 flex items-center">
                       <div className="w-2 h-2 bg-green-400 rounded-full mr-1 animate-pulse"></div>
                       ONLINE
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-xs font-['Arvo',serif] mt-1">
-                    <span className="text-gray-400">PLAN:</span>
+                    <span className="theme-text-muted">PLAN:</span>
                     <span className="text-purple-400">PREMIUM</span>
                   </div>
                 </div>
@@ -178,11 +149,11 @@ const Profile = () => {
                 </h4>
                 
                 <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                  <div className="bg-black/30 rounded-lg p-2 sm:p-3 border border-red-800/20">
+                  <div className="theme-bg-secondary rounded-lg p-2 sm:p-3 theme-border-secondary">
                     <div className="text-xl sm:text-2xl font-bold text-red-400 font-['Arvo',serif]">{stats.totalWatched}</div>
-                    <div className="text-xs text-gray-400 font-['Arvo',serif]">WATCHED</div>
+                    <div className="text-xs theme-text-muted font-['Arvo',serif]">WATCHED</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-2 sm:p-3 border border-red-800/20">
+                  <div className="theme-bg-secondary rounded-lg p-2 sm:p-3 theme-border-secondary">0/20">
                     <div className="text-xl sm:text-2xl font-bold text-purple-400 font-['Arvo',serif]">{stats.totalVaultItems}</div>
                     <div className="text-xs text-gray-400 font-['Arvo',serif]">SAVED</div>
                   </div>
@@ -219,7 +190,7 @@ const Profile = () => {
 
           {/* Middle - Watch History (6 columns) */}
           <div className="lg:col-span-6 mt-6 lg:mt-0">
-            <div className="bg-gradient-to-br from-blue-900/20 to-black/60 backdrop-blur-xl border border-blue-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-blue-500/10 h-full">
+            <div className="theme-bg-card backdrop-blur-xl border border-blue-500/30 rounded-2xl p-4 sm:p-6 theme-shadow-lg h-full">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <h4 className="font-['Arvo',serif] text-blue-400 text-lg sm:text-xl font-bold flex items-center">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -237,11 +208,11 @@ const Profile = () => {
                   <div className="text-center py-8 sm:py-12">
                     <div className="text-2xl sm:text-4xl mb-2 sm:mb-4">📺</div>
                     <div className="text-blue-400 font-['Arvo',serif] text-base sm:text-lg mb-2">NO DATA FOUND</div>
-                    <div className="text-gray-400 text-xs sm:text-sm font-['Arvo',serif]">Start watching to see your history</div>
+                    <div className="theme-text-muted text-xs sm:text-sm font-['Arvo',serif]">Start watching to see your history</div>
                   </div>
                 ) : (
                   watchHistory.map((item, index) => (
-                    <div key={index} className="bg-black/40 rounded-lg p-3 sm:p-4 border border-blue-800/20 hover:border-blue-500/40 transition-all duration-300 group hover:bg-black/60">
+                    <div key={index} className="theme-bg-secondary rounded-lg p-3 sm:p-4 theme-border-secondary hover:border-blue-500/40 transition-all duration-300 group hover:theme-bg-tertiary">
                       <div className="flex items-center space-x-3 sm:space-x-4">
                         <div className="w-12 h-18 sm:w-16 sm:h-24 rounded-lg overflow-hidden flex-shrink-0 border border-blue-800/30">
                           <img 
@@ -252,7 +223,7 @@ const Profile = () => {
                         </div>
                         
                         <div className="flex-1 min-w-0">
-                          <div className="font-['Arvo',serif] text-white font-semibold text-xs sm:text-sm truncate">
+                          <div className="font-['Arvo',serif] theme-text font-semibold text-xs sm:text-sm truncate">
                             {item.title || item.name}
                           </div>
                           <div className="font-['Arvo',serif] text-blue-400 text-xs mt-1">
@@ -261,7 +232,7 @@ const Profile = () => {
                           
                           {/* Progress Bar */}
                           <div className="mt-2">
-                            <div className="flex items-center justify-between text-xs text-gray-400 font-['Arvo',serif] mb-1">
+                            <div className="flex items-center justify-between text-xs theme-text-muted font-['Arvo',serif] mb-1">
                               <span>PROGRESS</span>
                               <span>{item.progress || 0}%</span>
                             </div>
@@ -297,7 +268,7 @@ const Profile = () => {
 
           {/* Right Side - Vault (3 columns) */}
           <div className="lg:col-span-3 mt-6 lg:mt-0">
-            <div className="bg-gradient-to-br from-purple-900/30 to-black/60 backdrop-blur-xl border border-purple-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-purple-500/10 h-full">
+            <div className="theme-bg-card backdrop-blur-xl border border-purple-500/30 rounded-2xl p-4 sm:p-6 theme-shadow-lg h-full">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <h4 className="font-['Arvo',serif] text-purple-400 text-lg sm:text-xl font-bold flex items-center">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -315,7 +286,7 @@ const Profile = () => {
                   <div className="col-span-2 text-center py-8 sm:py-12">
                     <div className="text-2xl sm:text-4xl mb-2 sm:mb-4">🔒</div>
                     <div className="text-purple-400 font-['Arvo',serif] text-base sm:text-lg mb-2">SAVED EMPTY</div>
-                    <div className="text-gray-400 text-xs sm:text-sm font-['Arvo',serif]">Add content to save for later</div>
+                    <div className="theme-text-muted text-xs sm:text-sm font-['Arvo',serif]">Add content to save for later</div>
                   </div>
                 ) : (
                   vaultItems.map((item, index) => (
@@ -330,7 +301,7 @@ const Profile = () => {
                         {/* Overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                           <div className="absolute bottom-1 sm:bottom-2 left-1 sm:left-2 right-1 sm:right-2">
-                            <div className="font-['Arvo',serif] text-white text-xs font-semibold truncate">
+                            <div className="font-['Arvo',serif] theme-text text-xs font-semibold truncate">
                               {item.title || item.name}
                             </div>
                             <div className="font-['Arvo',serif] text-purple-300 text-xs">

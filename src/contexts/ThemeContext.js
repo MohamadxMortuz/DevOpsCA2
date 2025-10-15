@@ -26,6 +26,10 @@ export const ThemeProvider = ({ children }) => {
     if (mounted) {
       document.documentElement.setAttribute('data-theme', theme);
       document.body.setAttribute('data-theme', theme);
+      document.documentElement.style.setProperty('--theme-transition', 'none');
+      requestAnimationFrame(() => {
+        document.documentElement.style.removeProperty('--theme-transition');
+      });
       localStorage.setItem('nexus-theme', theme);
     }
   }, [theme, mounted]);

@@ -177,11 +177,11 @@ const MovieDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen theme-bg theme-text">
       {/* Hero Section */}
       <div className="relative min-h-screen overflow-auto">
-        {/* Always present dark background */}
-        <div className="absolute inset-0 bg-black" />
+        {/* Always present theme background */}
+        <div className="absolute inset-0 theme-bg" />
         
         {/* Movie background with smooth fade-in */}
         {movie?.backdrop_path && (
@@ -232,11 +232,11 @@ const MovieDetails = () => {
 
               {/* Title and Rating */}
               <div>
-                <h1 className="font-['JetBrains_Mono',monospace] text-2xl sm:text-3xl lg:text-4xl xl:text-6xl font-bold text-white mb-2">
+                <h1 className="font-['JetBrains_Mono',monospace] text-2xl sm:text-3xl lg:text-4xl xl:text-6xl font-bold theme-text mb-2">
                   {movie.title}
                 </h1>
                 {movie.tagline && (
-                  <p className="text-xl text-gray-300 italic mb-4">"{movie.tagline}"</p>
+                  <p className="text-xl theme-text-secondary italic mb-4">"{movie.tagline}"</p>
                 )}
                 
                 {/* Enhanced Info Bar */}
@@ -294,7 +294,7 @@ const MovieDetails = () => {
               {/* Overview */}
               <div>
                 <h3 className="text-xl font-bold mb-3 text-red-400">SYNOPSIS</h3>
-                <p className="text-gray-300 text-lg leading-relaxed">
+                <p className="theme-text-secondary text-lg leading-relaxed">
                   {movie.overview}
                 </p>
               </div>

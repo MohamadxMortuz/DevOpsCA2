@@ -154,9 +154,7 @@ const Login = () => {
   };
 
   return (
-    <div className="relative h-screen w-full theme-bg font-['JetBrains_Mono',monospace] overflow-hidden" style={{
-      background: 'var(--bg-primary)'
-    }}>
+    <div className="relative h-screen w-full theme-bg font-['JetBrains_Mono',monospace] overflow-hidden">
       {/* Enhanced Background with Parallax Effect */}
       <div className="absolute inset-0 w-full h-full">
         <div
@@ -181,8 +179,8 @@ const Login = () => {
       </div>
 
       {/* Enhanced Gradient Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-red-900/20 to-black/90" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
+      <div className="absolute inset-0 theme-gradient-surface opacity-90" />
+      <div className="absolute inset-0 theme-gradient-overlay" />
 
       {/* Ultra Responsive Main Content Area - Account for header height */}
       <div className="relative flex flex-col lg:flex-row h-full z-20 pt-16 sm:pt-20 md:pt-24 lg:pt-20 xl:pt-24">
@@ -273,13 +271,13 @@ const Login = () => {
 
         {/* Right Side - Ultra Responsive Login Form */}
         <div className="w-full lg:w-2/5 xl:w-1/2 flex items-center justify-center p-2 sm:p-4 md:p-4 lg:p-4 overflow-y-auto pt-2 sm:pt-4 lg:pt-2 pb-4 sm:pb-6 lg:pb-8">
-          <div className="relative w-full max-w-xs sm:max-w-sm lg:ml-4 my-auto">
+          <div className="relative w-full max-w-xs sm:max-w-sm lg:ml-4 my-auto theme-shadow-lg theme-glow-accent rounded-xl">
             {/* Ultra Responsive Animated Background Elements */}
             <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-red-800 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-1000"></div>
 
             <form
               onSubmit={(e) => e.preventDefault()}
-              className={`relative bg-black/70 sm:bg-black/80 backdrop-blur-2xl p-3 sm:p-4 md:p-5 lg:p-6 rounded-xl shadow-2xl border border-red-900/30 hover:border-red-500/50 transition-all duration-500 animate-fade-in-delayed-2 flex flex-col ${
+              className={`relative bg-black/70 sm:bg-black/80 backdrop-blur-2xl p-3 sm:p-4 md:p-5 lg:p-6 rounded-xl theme-shadow-lg border border-red-900/30 hover:border-red-500/50 transition-all duration-500 animate-fade-in-delayed-2 flex flex-col ${
                 isSignInForm 
                   ? 'min-h-[450px] sm:min-h-[480px] lg:min-h-[500px]' 
                   : 'min-h-[650px] sm:min-h-[700px] lg:min-h-[750px]'

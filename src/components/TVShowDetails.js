@@ -58,8 +58,7 @@ const HeroSection = ({
       />
       
       {/* Enhanced Gradient Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent z-10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/60 z-10" />
+      <div className="absolute inset-0 theme-gradient-overlay z-10" />
       
       {/* Animated Grid Pattern */}
       <div className="absolute inset-0 opacity-5 z-10" style={{
@@ -305,14 +304,14 @@ const TVShowDetails = () => {
 
   if (isLoading && !show) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white">
+      <div className="min-h-screen theme-text theme-gradient-surface">
         <HeroSection isLoading={true} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white pt-16 md:pt-20">
+    <div className="min-h-screen theme-text theme-gradient-surface pt-16 md:pt-20">
       {/* Enhanced Back Button */}
       <button 
         onClick={() => navigate(-1)}
@@ -354,7 +353,7 @@ const TVShowDetails = () => {
             
             {/* Show Details Sidebar */}
             <div className="lg:col-span-1 order-2 lg:order-1">
-              <div className="bg-black/60 backdrop-blur-xl rounded-2xl p-4 md:p-6 border border-red-900/20 lg:sticky lg:top-8">
+              <div className="bg-black/60 backdrop-blur-xl rounded-2xl p-4 md:p-6 border border-red-900/20 lg:sticky lg:top-8 theme-shadow-md">
                 {/* Poster */}
                 <div className="aspect-[2/3] rounded-xl overflow-hidden mb-4 md:mb-6 group max-w-xs mx-auto lg:max-w-none">
                   <img
@@ -447,7 +446,7 @@ const TVShowDetails = () => {
 
             {/* Episode Selection */}
             <div className="lg:col-span-3 order-1 lg:order-2">
-              <div className="bg-black/40 backdrop-blur-xl rounded-2xl p-4 md:p-6 lg:p-8 border border-red-900/20">
+              <div className="bg-black/40 backdrop-blur-xl rounded-2xl p-4 md:p-6 lg:p-8 border border-red-900/20 theme-shadow-md">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 md:mb-8">
                   <h2 className="text-2xl md:text-3xl font-bold text-red-400 font-['JetBrains_Mono',monospace] tracking-wider">
                     SELECT EPISODE
@@ -574,7 +573,7 @@ const TVShowDetails = () => {
 
           {/* Cast Section */}
           {cast.length > 0 && (
-            <div className="mt-8 md:mt-12 bg-black/40 backdrop-blur-xl rounded-2xl p-4 md:p-6 lg:p-8 border border-red-900/20">
+            <div className="mt-8 md:mt-12 bg-black/40 backdrop-blur-xl rounded-2xl p-4 md:p-6 lg:p-8 border border-red-900/20 theme-shadow-md">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 md:mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-white font-['JetBrains_Mono',monospace] tracking-wider">CAST</h2>
                 <div className="flex items-center space-x-2 bg-purple-600/20 backdrop-blur-sm border border-purple-500/30 rounded-full px-3 md:px-4 py-2">

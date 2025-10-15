@@ -251,9 +251,10 @@ const TVShows = () => {
   }
 
   return (
-    <div className="min-h-screen text-white pt-24 bg-gradient-to-br from-blue-900/20 via-black to-purple-900/20">
+    <div className="min-h-screen theme-text pt-24 theme-gradient-surface">
+      <div className="fixed inset-0 z-0 theme-gradient-overlay" />
       {/* Animated Background Elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-20 left-10 w-32 h-32 bg-blue-500/5 rounded-full blur-xl animate-pulse"></div>
         <div className="absolute top-40 right-20 w-48 h-48 bg-purple-500/5 rounded-full blur-xl animate-pulse delay-1000"></div>
         <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-cyan-500/5 rounded-full blur-xl animate-pulse delay-2000"></div>
@@ -369,7 +370,7 @@ const TVShows = () => {
       </div>
 
       {/* TV Shows Grid */}
-      <div className="px-8">
+      <div className="relative z-10 px-8">
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {[...Array(12)].map((_, i) => (
@@ -402,7 +403,7 @@ const TVShows = () => {
       </div>
 
       {/* --- NEW: Load More Button Section --- */}
-      <div className="mt-12 text-center px-8">
+      <div className="relative z-10 mt-12 text-center px-8">
         {!loading && hasMore && (
           <button
             onClick={handleLoadMore}
@@ -422,8 +423,8 @@ const TVShows = () => {
       </div>
 
       {/* Footer */}
-      <div className="mt-16 px-8 pb-8">
-        <div className="bg-black/30 backdrop-blur-sm border border-blue-800/30 rounded-xl p-6">
+      <div className="relative z-10 mt-16 px-8 pb-8">
+        <div className="bg-black/30 backdrop-blur-sm border border-blue-800/30 rounded-xl p-6 theme-shadow-md">
           <div className="text-center">
             <h3 className="font-['JetBrains_Mono',monospace] text-xl font-bold text-blue-400 mb-2">
               NEURAL SERIES STATS

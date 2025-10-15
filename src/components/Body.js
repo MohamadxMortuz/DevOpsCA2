@@ -89,7 +89,7 @@ const Body = () => {
                   backgroundAttachment: "fixed"
                 }}
               />
-              <div className="fixed inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/80" />
+              <div className="fixed inset-0 z-10 theme-gradient-overlay" />
               
               <div className="relative z-20">
                 <Movies />
@@ -117,7 +117,7 @@ const Body = () => {
                   backgroundAttachment: "fixed"
                 }}
               />
-              <div className="fixed inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/80" />
+              <div className="fixed inset-0 z-10 theme-gradient-overlay" />
               
               <div className="relative z-20">
                 <TVShows />
@@ -145,7 +145,7 @@ const Body = () => {
                   backgroundAttachment: "fixed"
                 }}
               />
-              <div className="fixed inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/80" />
+              <div className="fixed inset-0 z-10 theme-gradient-overlay" />
               
               <div className="relative z-20">
                 <MovieDetails />
@@ -173,7 +173,7 @@ const Body = () => {
                   backgroundAttachment: "fixed"
                 }}
               />
-              <div className="fixed inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/80" />
+              <div className="fixed inset-0 z-10 theme-gradient-overlay" />
               
               <div className="relative z-20">
                 <TVShowDetails />
@@ -230,9 +230,14 @@ const Body = () => {
       path: "/profile",
       element: (
         <ProtectedRoute>
-          <div className="min-h-screen bg-black">
+          <div className="min-h-screen theme-gradient-surface theme-text">
             <Header />
-            <Profile />
+            <div className="relative">
+              <div className="fixed inset-0 z-0 theme-gradient-overlay" />
+              <div className="relative z-10">
+                <Profile />
+              </div>
+            </div>
           </div>
         </ProtectedRoute>
       )
@@ -255,7 +260,7 @@ const Body = () => {
                   backgroundAttachment: "fixed"
                 }}
               />
-              <div className="fixed inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/80" />
+              <div className="fixed inset-0 z-10 theme-gradient-overlay" />
               
               <div className="relative z-20 pt-32 px-8">
                 <h1 className="font-['JetBrains_Mono',monospace] text-4xl font-bold text-[#ef1a0fff] mb-8">
@@ -266,7 +271,7 @@ const Body = () => {
                 </p>
                 <div className="max-w-6xl">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="bg-black/60 backdrop-blur-sm border border-red-800/30 rounded-lg p-6">
+                    <div className="bg-black/60 backdrop-blur-sm border border-red-800/30 rounded-lg p-6 theme-shadow-md">
                       <h3 className="font-['JetBrains_Mono',monospace] text-red-400 text-lg font-bold mb-4">
                         Security Protocol
                       </h3>
@@ -285,7 +290,7 @@ const Body = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="bg-black/60 backdrop-blur-sm border border-red-800/30 rounded-lg p-6">
+                    <div className="bg-black/60 backdrop-blur-sm border border-red-800/30 rounded-lg p-6 theme-shadow-md">
                       <h3 className="font-['JetBrains_Mono',monospace] text-red-400 text-lg font-bold mb-4">
                         Subscription Status
                       </h3>
@@ -295,7 +300,7 @@ const Body = () => {
                         <div className="text-xs text-gray-500">Renewal: Auto-Sync</div>
                       </div>
                     </div>
-                    <div className="bg-black/60 backdrop-blur-sm border border-red-800/30 rounded-lg p-6">
+                    <div className="bg-black/60 backdrop-blur-sm border border-red-800/30 rounded-lg p-6 theme-shadow-md">
                       <h3 className="font-['JetBrains_Mono',monospace] text-red-400 text-lg font-bold mb-4">
                         Usage Statistics
                       </h3>

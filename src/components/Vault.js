@@ -81,9 +81,9 @@ const Vault = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white pt-20 sm:pt-24 lg:pt-28">
+    <div className="min-h-screen theme-bg theme-text pt-20 sm:pt-24 lg:pt-28">
       {/* RedEye Background Pattern */}
-      <div className="fixed inset-0 bg-black">
+      <div className="fixed inset-0 theme-bg-secondary">
         <div 
           className="absolute inset-0 opacity-20"
           style={{
@@ -112,7 +112,7 @@ const Vault = () => {
               <h1 className="font-['JetBrains_Mono',monospace] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#ef1a0fff] mb-2 sm:mb-4">
                 <span className="text-red-400">{'>'}</span> NEXUS VAULT
               </h1>
-              <p className="font-['JetBrains_Mono',monospace] text-gray-300 text-sm sm:text-base">
+              <p className="font-['JetBrains_Mono',monospace] theme-text-secondary text-sm sm:text-base">
                 <span className="hidden sm:inline">Your personal collection in the digital vault</span>
                 <span className="sm:hidden">Your digital collection</span>
               </p>
@@ -131,24 +131,24 @@ const Vault = () => {
 
           {/* Darker Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 mb-4 sm:mb-6 lg:mb-8">
-            <div className="bg-black/60 border border-red-800/20 rounded-lg p-3 sm:p-4 text-center backdrop-blur-sm">
+            <div className="theme-bg-card border theme-border rounded-lg p-3 sm:p-4 text-center backdrop-blur-sm transition-all duration-300">
               <div className="text-xl sm:text-2xl font-bold text-red-400">{vaultItems.length}</div>
-              <div className="text-xs sm:text-sm text-gray-400 font-['JetBrains_Mono',monospace]">
+              <div className="text-xs sm:text-sm theme-text-muted font-['JetBrains_Mono',monospace]">
                 <span className="hidden sm:inline">TOTAL ITEMS</span>
                 <span className="sm:hidden">TOTAL</span>
               </div>
             </div>
-            <div className="bg-black/60 border border-red-800/20 rounded-lg p-3 sm:p-4 text-center backdrop-blur-sm">
+            <div className="theme-bg-card border theme-border rounded-lg p-3 sm:p-4 text-center backdrop-blur-sm transition-all duration-300">
               <div className="text-xl sm:text-2xl font-bold text-blue-400">
                 {vaultItems.filter(item => item.type === 'movie').length}
               </div>
-              <div className="text-xs sm:text-sm text-gray-400 font-['JetBrains_Mono',monospace]">MOVIES</div>
+              <div className="text-xs sm:text-sm theme-text-muted font-['JetBrains_Mono',monospace]">MOVIES</div>
             </div>
-            <div className="bg-black/60 border border-red-800/20 rounded-lg p-3 sm:p-4 text-center backdrop-blur-sm">
+            <div className="theme-bg-card border theme-border rounded-lg p-3 sm:p-4 text-center backdrop-blur-sm transition-all duration-300">
               <div className="text-xl sm:text-2xl font-bold text-green-400">
                 {vaultItems.filter(item => item.type === 'tv').length}
               </div>
-              <div className="text-xs sm:text-sm text-gray-400 font-['JetBrains_Mono',monospace]">
+              <div className="text-xs sm:text-sm theme-text-muted font-['JetBrains_Mono',monospace]">
                 <span className="hidden sm:inline">TV SHOWS</span>
                 <span className="sm:hidden">SERIES</span>
               </div>

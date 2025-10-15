@@ -246,7 +246,7 @@ const Movies = () => {
   }
 
   return (
-    <div className="min-h-screen text-white pt-24 bg-gradient-to-br from-red-900/20 via-black to-orange-900/20">
+    <div className="min-h-screen theme-bg theme-text pt-24">
       {/* Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-32 h-32 bg-red-500/5 rounded-full blur-xl animate-pulse"></div>
@@ -262,7 +262,7 @@ const Movies = () => {
             <h1 className="font-['JetBrains_Mono',monospace] text-5xl font-bold bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent mb-2">
               QUANTUM MOVIES
             </h1>
-            <p className="font-['JetBrains_Mono',monospace] text-gray-300 text-lg">
+            <p className="font-['JetBrains_Mono',monospace] theme-text-secondary text-lg">
               Cinematic universe at your fingertips • Stream beyond reality
             </p>
           </div>
@@ -299,7 +299,7 @@ const Movies = () => {
               placeholder="Search the infinite movie multiverse... (Ctrl+G)"
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
-              className="w-full bg-black/50 backdrop-blur-sm border-2 border-red-800/30 rounded-xl px-6 py-4 text-white font-['JetBrains_Mono',monospace] placeholder-gray-400 focus:outline-none focus:border-red-500/60 focus:bg-black/70 transition-all duration-300 group-hover:border-red-500/40"
+              className="w-full theme-bg-card backdrop-blur-sm border-2 theme-border rounded-xl px-6 py-4 theme-text font-['JetBrains_Mono',monospace] placeholder-gray-400 focus:outline-none focus:border-red-500/60 transition-all duration-300 group-hover:border-red-500/40"
             />
             <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
               {isSearching ? (
@@ -347,21 +347,21 @@ const Movies = () => {
 
         {/* Stats Dashboard */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-black/40 backdrop-blur-sm border border-red-800/30 rounded-lg p-4 text-center">
+          <div className="theme-bg-card backdrop-blur-sm border theme-border rounded-lg p-4 text-center transition-all duration-300">
             <div className="text-2xl font-bold text-red-400">{stats.totalMovies}</div>
-            <div className="text-sm text-gray-400">Total Movies</div>
+            <div className="text-sm theme-text-muted">Total Movies</div>
           </div>
-          <div className="bg-black/40 backdrop-blur-sm border border-orange-800/30 rounded-lg p-4 text-center">
+          <div className="theme-bg-card backdrop-blur-sm border theme-border rounded-lg p-4 text-center transition-all duration-300">
             <div className="text-2xl font-bold text-orange-400">{stats.avgRating}</div>
-            <div className="text-sm text-gray-400">Avg Rating</div>
+            <div className="text-sm theme-text-muted">Avg Rating</div>
           </div>
-          <div className="bg-black/40 backdrop-blur-sm border border-yellow-800/30 rounded-lg p-4 text-center">
+          <div className="theme-bg-card backdrop-blur-sm border theme-border rounded-lg p-4 text-center transition-all duration-300">
             <div className="text-2xl font-bold text-yellow-400">{stats.recentReleases}</div>
-            <div className="text-sm text-gray-400">Recent</div>
+            <div className="text-sm theme-text-muted">Recent</div>
           </div>
-          <div className="bg-black/40 backdrop-blur-sm border border-green-800/30 rounded-lg p-4 text-center">
+          <div className="theme-bg-card backdrop-blur-sm border theme-border rounded-lg p-4 text-center transition-all duration-300">
             <div className="text-2xl font-bold text-green-400">{stats.blockbusters}</div>
-            <div className="text-sm text-gray-400">Blockbusters</div>
+            <div className="text-sm theme-text-muted">Blockbusters</div>
           </div>
         </div>
       </div>

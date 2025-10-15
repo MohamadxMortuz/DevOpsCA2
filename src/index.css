@@ -1,97 +1,139 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
-/* Theme Variables */
-[data-theme="dark"] {
-  --bg-primary: #090a0a;
-  --bg-secondary: #141414;
-  --bg-card: rgba(0, 0, 0, 0.8);
-  --text-primary: #e5e5e5;
-  --text-secondary: #a1a1aa;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --overlay-bg: rgba(0, 0, 0, 0.95);
+/* Professional Theme System */
+:root {
+  /* Dark Theme (Default) */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #2a2a2a;
+  --bg-card: rgba(26, 26, 26, 0.8);
+  --bg-overlay: rgba(0, 0, 0, 0.9);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --text-muted: #a1a1aa;
+  --text-disabled: #6b7280;
+  
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.05);
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --accent-glow: rgba(255, 20, 35, 0.30);
+
+  /* Themed gradients (dark defaults) */
+  --gradient-surface: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+  --gradient-overlay: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.7), rgba(0,0,0,0.85));
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
+  /* Light Theme */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
   --bg-card: rgba(255, 255, 255, 0.9);
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
-  --border-color: rgba(0, 0, 0, 0.1);
-  --overlay-bg: rgba(255, 255, 255, 0.95);
+  --bg-overlay: rgba(255, 255, 255, 0.95);
+  
+  --text-primary: #000000;
+  --text-secondary: #1e293b;
+  --text-muted: #374151;
+  --text-disabled: #6b7280;
+  
+  --border-primary: rgba(0, 0, 0, 0.1);
+  --border-secondary: rgba(0, 0, 0, 0.05);
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --accent-glow: rgba(255, 20, 35, 0.18);
+
+  /* Light equivalents */
+  --gradient-surface: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+  --gradient-overlay: linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0.92), rgba(255,255,255,0.97));
 }
 
-/* Global Settings */
-* { 
-  scrollbar-width: none !important;
+/* Global Styles */
+* {
+  font-family: 'JetBrains Mono', monospace !important;
+  transition: var(--theme-transition, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease);
 }
 
-body { 
-  font-family: 'JetBrains Mono', monospace;
-  background: var(--bg-primary) !important;
-  color: var(--text-primary) !important;
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   overflow-x: hidden;
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {
-  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary);
   min-height: 100vh;
-  transition: background-color 0.3s ease;
 }
 
-/* Theme-aware component styles */
-.theme-bg {
-  background: var(--bg-primary);
+/* Theme Utility Classes */
+.theme-bg { background-color: var(--bg-primary) !important; }
+.theme-bg-secondary { background-color: var(--bg-secondary) !important; }
+.theme-bg-tertiary { background-color: var(--bg-tertiary) !important; }
+.theme-bg-card { background-color: var(--bg-card) !important; }
+.theme-bg-overlay { background-color: var(--bg-overlay) !important; }
+
+/* New: Themed gradient utilities */
+.theme-gradient-surface { background-image: var(--gradient-surface) !important; }
+.theme-gradient-overlay { background-image: var(--gradient-overlay) !important; }
+
+/* Theme-aware shadows */
+.theme-shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.theme-shadow-md { box-shadow: var(--shadow-md) !important; }
+.theme-shadow-lg { box-shadow: var(--shadow-lg) !important; }
+
+/* Subtle accent glow matching theme */
+.theme-glow-accent { box-shadow: 0 0 24px var(--accent-glow) !important; }
+
+.theme-text { color: var(--text-primary) !important; }
+.theme-text-secondary { color: var(--text-secondary) !important; }
+.theme-text-muted { color: var(--text-muted) !important; }
+.theme-text-disabled { color: var(--text-disabled) !important; }
+
+.theme-border { border-color: var(--border-primary) !important; }
+.theme-border-secondary { border-color: var(--border-secondary) !important; }
+
+.theme-shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.theme-shadow-md { box-shadow: var(--shadow-md) !important; }
+.theme-shadow-lg { box-shadow: var(--shadow-lg) !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.theme-bg-secondary {
+::-webkit-scrollbar-track {
   background: var(--bg-secondary);
 }
 
-.theme-bg-card {
-  background: var(--bg-card);
+::-webkit-scrollbar-thumb {
+  background: #ff1423;
+  border-radius: 4px;
 }
 
-.theme-text {
-  color: var(--text-primary);
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2a35;
 }
 
-.theme-text-secondary {
-  color: var(--text-secondary);
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.theme-border {
-  border-color: var(--border-color);
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-.theme-overlay {
-  background: var(--overlay-bg);
-}
-
-/* Override all font families to use JetBrains Mono */
-* {
-  font-family: 'JetBrains Mono', monospace !important;
-}
-
-/* CSS Variables for Design System */
-:root {
-  --radius: 0.625rem;
-  --nexus-red: #ff1423;
-  --nexus-red-hover: #ff2a35;
-  --nexus-bg: #090a0a;
-  --nexus-card: #141414;
-  --nexus-card-hover: #1e1e1e;
-  --nexus-border: rgba(255, 255, 255, 0.1);
-  --nexus-text: #e5e5e5;
-  --nexus-text-muted: #a1a1aa;
-}
-
-/* Enhanced Responsive Animations */
+/* Animations */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -107,7 +149,7 @@ body {
   animation: fade-in 0.6s ease-out forwards;
 }
 
-/* Custom NEXUS Red Accents */
+/* NEXUS Red Accents (unchanged) */
 .nexus-red {
   color: #ff1423;
 }
@@ -120,31 +162,66 @@ body {
   background-color: #ff2a35;
 }
 
-/* Custom scrollbar for NEXUS */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* Light mode safety overrides to keep legacy classes readable */
+[data-theme="light"] .text-white { color: var(--text-primary) !important; }
+[data-theme="light"] .text-gray-100,
+[data-theme="light"] .text-gray-200,
+[data-theme="light"] .text-gray-300,
+[data-theme="light"] .text-gray-400,
+[data-theme="light"] .text-gray-500 { color: #000 !important; }
 
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-}
+/* Force custom NEXUS text colors to black in light mode for visibility */
+[data-theme="light"] .text-nexus-text,
+[data-theme="light"] .text-nexus-text-dark,
+[data-theme="light"] .text-nexus-text-light { color: #000 !important; }
 
-::-webkit-scrollbar-thumb {
-  background: #ff1423;
-  border-radius: 4px;
-}
+/* Ensure paragraph and heading text render black by default in light mode */
+[data-theme="light"] body,
+[data-theme="light"] #root,
+[data-theme="light"] .theme-text,
+[data-theme="light"] p,
+[data-theme="light"] span,
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6 { color: #000 !important; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #ff2a35;
-}
+[data-theme="light"] .bg-black { background-color: var(--bg-primary) !important; }
+[data-theme="light"] .bg-black\/50,
+[data-theme="light"] .bg-black\/60,
+[data-theme="light"] .bg-black\/70,
+[data-theme="light"] .bg-black\/80,
+[data-theme="light"] .bg-black\/90,
+[data-theme="light"] .bg-black\/95 { background-color: var(--bg-card) !important; }
 
-/* Hide scrollbar for specific elements */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+/* Light mode: map common dark gray backgrounds to card for readability */
+[data-theme="light"] [class*="bg-gray-900"],
+[data-theme="light"] [class*="bg-gray-800"],
+[data-theme="light"] [class*="bg-gray-700"] { background-color: var(--bg-card) !important; }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* Light mode: soften dark custom brand backgrounds */
+[data-theme="light"] [class*="bg-nexus-black"],
+[data-theme="light"] [class*="via-nexus-black"],
+[data-theme="light"] [class*="to-nexus-black"],
+[data-theme="light"] [class*="from-nexus-black"] { background-color: var(--bg-card) !important; background-image: none !important; }
+
+/* Light mode: ensure borders don’t disappear */
+[data-theme="light"] [class*="border-gray-700"],
+[data-theme="light"] [class*="border-gray-800"],
+[data-theme="light"] [class*="border-black"],
+[data-theme="light"] [class*="border-nexus-red"],
+[data-theme="light"] [class*="border-red-800"] { border-color: var(--border-primary) !important; }
+
+/* Common overlay/gradient helpers for light mode readability */
+[data-theme="light"] .theme-bg-overlay { background-color: var(--bg-overlay) !important; }
+[data-theme="light"] .border-red-800\/30 { border-color: var(--border-primary) !important; }
+[data-theme="light"] .border-red-800\/40 { border-color: var(--border-primary) !important; }
+[data-theme="light"] .border-nexus-red\/40 { border-color: var(--border-primary) !important; }
+
+/* Light mode: neutralize heavy dark gradient overlays when marked */
+[data-theme="light"] .theme-overlay {
+  background-image: none !important;
+  background-color: var(--bg-overlay) !important;
 }

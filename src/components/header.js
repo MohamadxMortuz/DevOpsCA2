@@ -79,7 +79,7 @@ const Header = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className="fixed top-0 left-0 w-full flex items-center justify-between px-2 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4 z-50 theme-overlay border-b border-red-800/30 backdrop-blur-md transition-all duration-300">
+    <header className="fixed top-0 left-0 w-full flex items-center justify-between px-2 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3 md:py-4 z-50 theme-bg-overlay border-b border-red-800/30 backdrop-blur-md">
 
       {/* Logo - Responsive sizing */}
       <div
@@ -282,7 +282,7 @@ const Header = () => {
 
             {/* Responsive Dropdown Menu - Fixed Background */}
             {dropdownOpen && (
-              <div className="absolute right-0 mt-3 w-56 sm:w-64 theme-overlay backdrop-blur-xl rounded-xl shadow-2xl border border-red-800/50 animate-fade-in z-50 overflow-hidden transition-all duration-300">
+              <div className="absolute right-0 mt-3 w-56 sm:w-64 theme-bg-overlay backdrop-blur-xl rounded-xl theme-shadow-lg border border-red-800/50 animate-fade-in z-50 overflow-hidden">
                 {/* Glowing Header */}
                 <div className="relative px-6 py-4 border-b border-red-800/40 bg-gradient-to-r from-red-900/30 to-black/50">
                   <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 to-transparent"></div>

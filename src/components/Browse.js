@@ -230,13 +230,11 @@ const Browse = () => {
   }
 
   return (
-    <div className="relative min-h-screen theme-text overflow-hidden transition-all duration-300" style={{
-      background: 'var(--bg-primary)'
-    }}>
+    <div className="relative min-h-screen theme-bg theme-text overflow-hidden">
       {/* ... (background and overlay divs remain unchanged) ... */}
       <div className="fixed inset-0 z-10 opacity-20">
         <div
-          className="absolute inset-0 bg-gradient-to-br from-nexus-red/10 via-nexus-black to-nexus-black"
+          className="absolute inset-0 theme-gradient-surface"
           style={{
             backgroundImage: `
               linear-gradient(rgba(255, 20, 35, 0.03) 1px, transparent 1px),
@@ -246,7 +244,7 @@ const Browse = () => {
           }}
         />
       </div>
-      <div className="fixed inset-0 z-30 bg-gradient-to-t from-nexus-black via-nexus-black/85 to-nexus-black/95" />
+      <div className="fixed inset-0 z-30 theme-gradient-overlay" />
 
       {/* Main Content */}
       <div className={`relative z-40 pt-20 sm:pt-24 md:pt-32 px-4 sm:px-6 md:px-8 transition-all duration-1000 ${showAnimation ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
