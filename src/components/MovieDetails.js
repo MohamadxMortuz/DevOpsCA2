@@ -127,17 +127,17 @@ const MovieDetails = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black text-white pt-24">
+      <div className="min-h-screen theme-bg theme-text pt-24">
         <div className="container mx-auto px-8">
           <div className="animate-pulse">
-            <div className="h-96 bg-gray-800 rounded-lg mb-8"></div>
-            <div className="h-8 bg-gray-700 rounded w-3/4 mb-4"></div>
-            <div className="h-4 bg-gray-700 rounded w-1/2 mb-8"></div>
+            <div className="h-96 theme-bg-secondary rounded-lg mb-8"></div>
+            <div className="h-8 theme-bg-tertiary rounded w-3/4 mb-4"></div>
+            <div className="h-4 theme-bg-tertiary rounded w-1/2 mb-8"></div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="md:col-span-2">
-                <div className="h-32 bg-gray-700 rounded mb-4"></div>
+                <div className="h-32 theme-bg-tertiary rounded mb-4"></div>
               </div>
-              <div className="h-64 bg-gray-700 rounded"></div>
+              <div className="h-64 theme-bg-tertiary rounded"></div>
             </div>
           </div>
         </div>
@@ -147,9 +147,9 @@ const MovieDetails = () => {
 
   if (!movie) {
     return (
-      <div className="min-h-screen bg-black text-white pt-24">
+      <div className="min-h-screen theme-bg theme-text pt-24">
         <div className="container mx-auto px-8 text-center">
-          <h1 className="text-4xl font-bold mb-4">Movie Not Found</h1>
+          <h1 className="text-4xl font-bold mb-4 theme-text">Movie Not Found</h1>
           <button
             onClick={() => navigate('/movies')}
             className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg"
@@ -196,8 +196,8 @@ const MovieDetails = () => {
         )}
         
         {/* Enhanced Overlay with gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+        <div className="absolute inset-0 theme-bg-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60" />
         
         {/* Content */}
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-12 min-h-screen flex items-start lg:items-center">
@@ -222,7 +222,7 @@ const MovieDetails = () => {
               {/* Back Button */}
               <button
                 onClick={() => navigate('/movies')}
-                className="flex items-center text-gray-300 hover:text-white transition-colors duration-200 mb-4"
+                className="flex items-center theme-text-muted hover:theme-text transition-colors duration-200 mb-4"
               >
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -243,12 +243,12 @@ const MovieDetails = () => {
                 <div className="flex flex-wrap items-center gap-4 mb-6">
                   <div className="flex items-center">
                     <span className="text-yellow-400 text-2xl mr-2">⭐</span>
-                    <span className="text-xl font-bold">{movie.vote_average?.toFixed(1)}</span>
-                    <span className="text-gray-400 ml-2">({movie.vote_count} votes)</span>
+                    <span className="text-xl font-bold theme-text">{movie.vote_average?.toFixed(1)}</span>
+                    <span className="theme-text-muted ml-2">({movie.vote_count} votes)</span>
                   </div>
                   
                   {movie.runtime && (
-                    <div className="flex items-center gap-1 text-gray-300">
+                    <div className="flex items-center gap-1 theme-text-muted">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
@@ -257,7 +257,7 @@ const MovieDetails = () => {
                   )}
                   
                   {movie.release_date && (
-                    <div className="flex items-center gap-1 text-gray-300">
+                    <div className="flex items-center gap-1 theme-text-muted">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
@@ -266,7 +266,7 @@ const MovieDetails = () => {
                   )}
                   
                   {movie.production_countries && movie.production_countries.length > 0 && (
-                    <div className="flex items-center gap-1 text-gray-300">
+                    <div className="flex items-center gap-1 theme-text-muted">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -471,39 +471,39 @@ const MovieDetails = () => {
           {/* Movie Info */}
           <div>
             <h2 className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-red-400 mb-6">MOVIE DETAILS</h2>
-            <div className="bg-gray-900/50 rounded-lg p-6 space-y-6">
+            <div className="theme-bg-card rounded-lg p-6 space-y-6">
               {movie.release_date && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Release Date</p>
-                  <p className="text-white font-semibold">{formatDate(movie.release_date)}</p>
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Release Date</p>
+                  <p className="theme-text font-semibold">{formatDate(movie.release_date)}</p>
                 </div>
               )}
 
               {director && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Director</p>
-                  <p className="text-white font-semibold">{director.name}</p>
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Director</p>
+                  <p className="theme-text font-semibold">{director.name}</p>
                 </div>
               )}
               
               {writer && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Writer</p>
-                  <p className="text-white font-semibold">{writer.name}</p>
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Writer</p>
+                  <p className="theme-text font-semibold">{writer.name}</p>
                 </div>
               )}
 
               {movie.budget > 0 && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Budget</p>
-                  <p className="text-white font-semibold">{formatCurrency(movie.budget)}</p>
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Budget</p>
+                  <p className="theme-text font-semibold">{formatCurrency(movie.budget)}</p>
                 </div>
               )}
 
               {movie.revenue > 0 && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Box Office</p>
-                  <p className="text-white font-semibold">{formatCurrency(movie.revenue)}</p>
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Box Office</p>
+                  <p className="theme-text font-semibold">{formatCurrency(movie.revenue)}</p>
                   {movie.budget > 0 && (
                     <p className="text-green-400 text-xs mt-1">
                       {((movie.revenue / movie.budget) * 100).toFixed(0)}% return
@@ -525,8 +525,8 @@ const MovieDetails = () => {
               
               {movie.spoken_languages && movie.spoken_languages.length > 0 && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Languages</p>
-                  <p className="text-white font-semibold">
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Languages</p>
+                  <p className="theme-text font-semibold">
                     {movie.spoken_languages.map(lang => lang.english_name).join(', ')}
                   </p>
                 </div>
@@ -534,7 +534,7 @@ const MovieDetails = () => {
               
               {movie.status && (
                 <div>
-                  <p className="text-gray-400 text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Status</p>
+                  <p className="theme-text-muted text-sm font-['JetBrains_Mono',monospace] uppercase tracking-wide">Status</p>
                   <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
                     movie.status === 'Released' ? 'bg-green-600/20 text-green-400' : 
                     'bg-yellow-600/20 text-yellow-400'
